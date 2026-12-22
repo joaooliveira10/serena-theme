@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Módulo de exemplo com recursos modernos do Python."""
+
 from __future__ import annotations
 
 import asyncio
@@ -9,7 +10,7 @@ from dataclasses import dataclass, field
 from enum import Enum, auto
 from typing import Any, Generic, Protocol, TypeVar, overload
 
-T = TypeVar("T", bound="Entidade")
+T = TypeVar('T', bound='Entidade')
 MAX_ITENS: int = 10
 _contador = 0
 type Par[K, V] = tuple[K, V]
@@ -37,11 +38,11 @@ class Entidade(Generic[T]):
     extras: dict[str, T | None] | None = None
 
     def __post_init__(self) -> None:
-        object.__setattr__(self, "id", abs(self.id))
+        object.__setattr__(self, 'id', abs(self.id))
 
     @property
     def rotulo(self) -> str:
-        return f"{self.id:>08d} {self.tags!r} {'ok' if self.tags else "vazio"} {{literal}}"
+        return f'{self.id:>08d} {self.tags!r} {"ok" if self.tags else "vazio"} {{literal}}'
 
     @classmethod
     def criar(cls, *args: int, **kwargs: str) -> Entidade:
@@ -77,22 +78,22 @@ def medir(x):
 
 def roteador(msg: dict[str, Any]) -> str:
     match msg:
-        case {"tipo": "ping", **resto} if not resto:
-            return "pong"
-        case {"tipo": str(t), "dados": [primeiro, *_]}:
-            return f"{t}:{primeiro}"
+        case {'tipo': 'ping', **resto} if not resto:
+            return 'pong'
+        case {'tipo': str(t), 'dados': [primeiro, *_]}:
+            return f'{t}:{primeiro}'
         case Cor.AZUL | Cor.VERMELHO as cor:
             return cor.name
         case Entidade(id=0):
-            return "zero"
+            return 'zero'
         case _:
-            return "?"
+            return '?'
 
 
 async def consumir(itens: Iterator[int]) -> list[int]:
     async with asyncio.timeout(1.5) as t:
-        resultado = [x ** 2 for x in itens if (y := x % 2) == 0]
-        pares = {k: v for k, v in zip("abc", range(3))}
+        resultado = [x**2 for x in itens if (y := x % 2) == 0]
+        pares = {k: v for k, v in zip('abc', range(3))}
         conjunto = {n for n in range(3)}
         gerador = (i for i in range(3))
         async for linha in fluxo():
@@ -102,14 +103,14 @@ async def consumir(itens: Iterator[int]) -> list[int]:
 
 
 async def fluxo():
-    yield b"bytes\x00"
-    yield rb"\d+raw"
-    yield r"C:\temp\novo"
+    yield b'bytes\x00'
+    yield rb'\d+raw'
+    yield r'C:\temp\novo'
     yield 0xFF, 1_000_000, 3.14e-2, 2j, True, False, None, ...
 
 
 try:
-    raise ExceptionGroup("varios", [ValueError("a"), TypeError("b")])
+    raise ExceptionGroup('varios', [ValueError('a'), TypeError('b')])
 except* ValueError as grupo:
     print(grupo.exceptions)
 except* TypeError:
@@ -118,9 +119,9 @@ finally:
     ordenar = lambda xs, chave=None: sorted(xs, key=chave, reverse=True)
     del ordenar
 
-if __name__ == "__main__":
-    assert MAX_ITENS > 0, "precisa ser positivo"
-    print(caminho.join("a", "b"), os := 1, __file__, __doc__, Entidade.__name__)
+if __name__ == '__main__':
+    assert MAX_ITENS > 0, 'precisa ser positivo'
+    print(caminho.join('a', 'b'), os := 1, __file__, __doc__, Entidade.__name__)
     asyncio.run(consumir(iter([1, 2, 3])))
 
 
@@ -147,8 +148,8 @@ class Pilha[T]:
 
 
 largura, precisao = 10, 2
-texto = f"{3.14159:{largura}.{precisao}f} {largura=} {'a' + "b"!s:>{largura}}"
-modelo = t"ola {largura}"
+texto = f'{3.14159:{largura}.{precisao}f} {largura=} {"a" + "b"!s:>{largura}}'
+modelo = t'ola {largura}'
 p = Pilha[int]() + Pilha[int]()
 for elemento in p.itens:
     print(elemento, p.vazia, Pilha.TAMANHO_MAX, p._topo)
@@ -166,6 +167,8 @@ for item in Colecao():
     print(item, 1 in Colecao(), 2 not in Colecao())
 
 import sys
+
+
 class App:
     def route(self, caminho: str) -> Callable[[Callable[..., Any]], Callable[..., Any]]:
         return lambda f: f
@@ -174,6 +177,6 @@ class App:
 app = App()
 
 
-@app.route("/")
+@app.route('/')
 def index() -> str:
     return caminho.sep + sys.argv[0]
